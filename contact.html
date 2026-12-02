@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us & Bakery Location | Ube Munch</title>
+  <meta name="description" content="Visit the Ube Munch flagship bakery, send custom cake inquiries, or connect with us on social media." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand-logo">💜 Ube Munch</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">Ube Menu</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><button class="cart-btn" onclick="toggleCart()">🛍️ Box (<span id="cart-count">0</span>)</button></li>
+    </ul>
+  </nav>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="hero-badge">Say Hello!</span>
+      <h1>Contact Ube Munch 💌</h1>
+      <p>Have a question about custom ube party boxes, catering, or an existing order? Drop us a note!</p>
+    </div>
+
+    <div class="two-col">
+      <!-- Interactive Contact Form saved directly to Google Drive -->
+      <div class="form-box">
+        <h3 style="margin-bottom:1rem;">Send Us a Message</h3>
+        <form onsubmit="submitContactForm(event)">
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" required placeholder="Your cute name" />
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Topic</label>
+            <select id="contact-subject">
+              <option value="Order Inquiry">Order Status / Customer Service</option>
+              <option value="Custom Event Box">Custom Party / Event Catering</option>
+              <option value="General Question">General Question</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="4" required placeholder="How can we sweeten your day?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message 💜</button>
+        </form>
+      </div>
+
+      <!-- Interactive Map & Social Media Integration -->
+      <div>
+        <div class="form-box" style="margin-bottom:1.5rem;">
+          <h3 style="margin-bottom:0.6rem;">Visit Our Purple Bakery 📍</h3>
+          <p style="color:var(--text-muted); margin-bottom:1rem;">742 Velvet Purple Ave, Sweetwater District • Open Tue–Sun 9AM–7PM</p>
+          <iframe
+            class="map-frame"
+            title="Ube Munch Bakery Location"
+            loading="lazy"
+            allowfullscreen
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-122.421%2C37.772%2C-122.411%2C37.779&layer=mapnik&marker=37.7755%2C-122.416">
+          </iframe>
+        </div>
+
+        <div class="form-box">
+          <h3>Follow Our Daily Ube Drops ✨</h3>
+          <p style="color:var(--text-muted); margin-bottom:1rem;">Tag <strong>#UbeMunch</strong> to be featured on our page!</p>
+          <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+            <a href="https://instagram.com" target="_blank" class="btn btn-secondary">📸 Instagram</a>
+            <a href="https://tiktok.com" target="_blank" class="btn btn-secondary">🎵 TikTok</a>
+            <a href="https://facebook.com" target="_blank" class="btn btn-secondary">📘 Facebook</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>Your Ube Box 💜</h3>
+      <button onclick="toggleCart(false)" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div style="border-top:2px solid var(--ube-lavender); padding-top:1rem;">
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:1rem;">
+        <span>Total:</span><span id="cart-total">$0.00</span>
+      </div>
+      <a href="products.html#checkout-section" class="btn btn-primary" style="width:100%; text-align:center;">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="footer-bottom">© 2026 Ube Munch Bakery. All rights reserved.</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

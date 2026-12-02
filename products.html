@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ube Menu & Online Store | Ube Munch</title>
+  <meta name="description" content="Order our 5 signature ube desserts online: Ube Halaya Velvet Cake, Ube Macapuno Cupcakes, Ube White Chocolate Fudge, Ube Crinkle Cookies, and Ube Basque Cheesecake." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand-logo">💜 Ube Munch</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="products.html" class="active">Ube Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><button class="cart-btn" onclick="toggleCart()">🛍️ Box (<span id="cart-count">0</span>)</button></li>
+    </ul>
+  </nav>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="hero-badge">Fresh Daily Menu</span>
+      <h1>Our 5 Signature Ube Desserts 💜</h1>
+      <p>Select your favorites below to build your custom pastel purple dessert box.</p>
+    </div>
+
+    <!-- All 5 Ube Products Rendered Dynamically -->
+    <div class="grid-cards" id="all-products"></div>
+  </section>
+
+  <!-- Checkout & Order Management Section -->
+  <section class="section" id="checkout-section" style="background: var(--ube-lavender);">
+    <div class="two-col">
+      <!-- Secure Payment Gateway Checkout -->
+      <div class="form-box">
+        <h2 style="margin-bottom:0.5rem;">Secure Checkout 🔒</h2>
+        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Encrypted payment processing & instant order logging.</p>
+        <form onsubmit="processCheckout(event)">
+          <div class="form-group">
+            <label for="cust-name">Full Name</label>
+            <input type="text" id="cust-name" required placeholder="Jane Doe" />
+          </div>
+          <div class="form-group">
+            <label for="cust-email">Email for Receipt</label>
+            <input type="email" id="cust-email" required placeholder="jane@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="cust-address">Delivery Address</label>
+            <input type="text" id="cust-address" required placeholder="123 Lavender Lane, Suite 4B" />
+          </div>
+          <button type="submit" id="checkout-submit-btn" class="btn btn-primary" style="width:100%;">Pay & Place Order</button>
+        </form>
+      </div>
+
+      <!-- Live Order Management / Customer Service Tracker -->
+      <div class="form-box">
+        <h2 style="margin-bottom:0.5rem;">Track Your Order 📦</h2>
+        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Enter your <code>UBE-XXXXXX</code> confirmation code to check baking and delivery status in real time.</p>
+        <form onsubmit="trackOrder(event)">
+          <div class="form-group">
+            <label for="track-order-id">Order Confirmation ID</label>
+            <input type="text" id="track-order-id" required placeholder="e.g., UBE-482910" />
+          </div>
+          <button type="submit" class="btn btn-secondary" style="width:100%;">Check Order Status</button>
+        </form>
+        <div id="track-result" style="margin-top:1.2rem; padding:1rem; background:var(--ube-cream); border-radius:12px; font-weight:600;"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>Your Ube Box 💜</h3>
+      <button onclick="toggleCart(false)" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div style="border-top:2px solid var(--ube-lavender); padding-top:1rem;">
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:1rem;">
+        <span>Total:</span><span id="cart-total">$0.00</span>
+      </div>
+      <a href="#checkout-section" class="btn btn-primary" style="width:100%; text-align:center;" onclick="toggleCart(false)">Go to Payment Form</a>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="footer-bottom">© 2026 Ube Munch Bakery. Secure Checkout Powered by Vercel & Google Apps Script.</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

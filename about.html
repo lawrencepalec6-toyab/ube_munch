@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Ube Munch Artisanal Purple Yam Bakery</title>
+  <meta name="description" content="Learn how Ube Munch crafts authentic purple yam desserts using slow-cooked ube halaya and premium ingredients." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand-logo">💜 Ube Munch</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="products.html">Ube Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><button class="cart-btn" onclick="toggleCart()">🛍️ Box (<span id="cart-count">0</span>)</button></li>
+    </ul>
+  </nav>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="hero-badge">Our Purple Story</span>
+      <h1>Born From a Love for Real Ube 💜</h1>
+      <p>No artificial purple dye shortcuts—just slow-simmered purple yam halaya, pure butter, and joyful baking.</p>
+    </div>
+
+    <div class="two-col" style="align-items:center;">
+      <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=700&q=80" alt="Ube Munch Cupcakes" style="width:100%; border-radius:28px; box-shadow:var(--shadow-soft);" />
+      <div>
+        <h2 style="margin-bottom:1rem;">Why Ube Munch?</h2>
+        <p style="margin-bottom:1rem; color:var(--text-muted);">Ube Munch started in a cozy home kitchen with one mission: to celebrate the earthy, vanilla-nutty sweetness of real Filipino purple yam in modern, cute desserts.</p>
+        <p style="margin-bottom:1.5rem; color:var(--text-muted);">Every morning at 5:00 AM, our pastry chefs roast and mash purple yams into silky <strong>ube halaya</strong>—the heart of our cakes, cupcakes, fudge, crinkle cookies, and Basque burnt cheesecakes.</p>
+        <a href="products.html" class="btn btn-primary">Taste the Magic</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--ube-lavender);">
+    <div class="section-header">
+      <h2>Our 3 Baking Promises ✨</h2>
+    </div>
+    <div class="grid-cards">
+      <div class="review-card">
+        <h3>🍠 Real Purple Yam</h3>
+        <p>We fold real ube halaya directly into every batter and ganache for authentic flavor and natural violet hues.</p>
+      </div>
+      <div class="review-card">
+        <h3>🎀 Balanced Sweetness</h3>
+        <p>Crafted to highlight ube's rich, nutty aroma without overwhelming sugar.</p>
+      </div>
+      <div class="review-card">
+        <h3>📦 Gift-Ready Cuteness</h3>
+        <p>Every order arrives in pastel lavender keepsake boxes sealed with custom Ube Munch stickers.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>Your Ube Box 💜</h3>
+      <button onclick="toggleCart(false)" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div style="border-top:2px solid var(--ube-lavender); padding-top:1rem;">
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:1rem;">
+        <span>Total:</span><span id="cart-total">$0.00</span>
+      </div>
+      <a href="products.html#checkout-section" class="btn btn-primary" style="width:100%; text-align:center;">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="footer-bottom">© 2026 Ube Munch Bakery. Baked with 💜.</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

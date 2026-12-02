@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ube Munch | Artisanal Purple Yam & Ube Desserts Bakery</title>
+  <meta name="description" content="Craving cute, handcrafted purple yam desserts? Shop Ube Munch for Ube Halaya Velvet Cake, Ube Cupcakes, Ube Fudge, Crinkle Cookies, and Basque Burnt Cheesecake." />
+  <meta name="keywords" content="Ube Munch, ube desserts, ube cake, ube cupcakes, ube fudge, purple yam bakery" />
+  <meta property="og:title" content="Ube Munch | Artisanal Ube Desserts" />
+  <meta property="og:description" content="Handcrafted purple yam cakes, cupcakes, fudge, cookies, and cheesecakes baked fresh daily." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Ube Munch",
+    "description": "Artisanal purple yam and ube dessert boutique specializing in cakes, cupcakes, fudge, crinkle cookies, and basque cheesecake.",
+    "servesCuisine": "Filipino Fusion Desserts",
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand-logo">💜 Ube Munch</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="products.html">Ube Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><button class="cart-btn" onclick="toggleCart()">🛍️ Box (<span id="cart-count">0</span>)</button></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="hero-badge">✨ Freshly Baked Purple Yam Magic</span>
+      <h1>Sweet, Dreamy & <span>100% Ube</span> Obsessed.</h1>
+      <p>From velvety ube halaya layer cakes to melt-in-your-mouth white chocolate ube fudge, every bite at Ube Munch is a pastel purple hug.</p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="products.html" class="btn btn-primary">Explore 5 Ube Treats</a>
+        <a href="about.html" class="btn btn-secondary">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Signature Ube Halaya Velvet Cake" />
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>Customer Favorites 💜</h2>
+      <p>Handcrafted in small batches using real roasted purple yam and creamy ube halaya.</p>
+    </div>
+    <div class="grid-cards" id="featured-products"></div>
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="products.html" class="btn btn-secondary">See All 5 Ube Desserts →</a>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--ube-lavender);">
+    <div class="section-header">
+      <h2>Sweet Love Notes 💌</h2>
+      <p>Verified reviews from our fellow ube lovers.</p>
+    </div>
+    <div class="grid-cards" id="reviews-grid"></div>
+
+    <div class="form-box" style="max-width:560px; margin:3rem auto 0;">
+      <h3 style="margin-bottom:1rem;">Leave a Review ✨</h3>
+      <form onsubmit="submitReview(event)">
+        <div class="form-group">
+          <label for="rev-name">Your Name</label>
+          <input type="text" id="rev-name" required placeholder="e.g., Chloe M." />
+        </div>
+        <div class="form-group">
+          <label for="rev-rating">Rating</label>
+          <select id="rev-rating">
+            <option value="5">★★★★★ (5/5 - Ube Perfection)</option>
+            <option value="4">★★★★☆ (4/5 - Super Yummy)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rev-comment">Your Thoughts</label>
+          <textarea id="rev-comment" rows="3" required placeholder="Tell us which ube dessert you tried!"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Post Review</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Slide-out Cart Drawer -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>Your Ube Box 💜</h3>
+      <button onclick="toggleCart(false)" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div style="border-top:2px solid var(--ube-lavender); padding-top:1rem;">
+      <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.2rem; margin-bottom:1rem;">
+        <span>Total:</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <a href="products.html#checkout-section" class="btn btn-primary" style="width:100%; text-align:center;" onclick="toggleCart(false)">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>💜 Ube Munch</h4>
+        <p>Spreading purple yam joy one dessert box at a time.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-pill">Instagram</a>
+          <a href="https://tiktok.com" target="_blank" class="social-pill">TikTok</a>
+          <a href="https://facebook.com" target="_blank" class="social-pill">Facebook</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="about.html">About Us</a></p>
+        <p><a href="products.html">Ube Menu & Order Tracker</a></p>
+        <p><a href="contact.html">Contact Bakery</a></p>
+      </div>
+      <div>
+        <h4>Bakery Hours</h4>
+        <p>Tue – Sun: 9:00 AM – 7:00 PM</p>
+        <p>Fresh Ube Drops every morning at 10 AM!</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Ube Munch Bakery. All rights reserved.</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
