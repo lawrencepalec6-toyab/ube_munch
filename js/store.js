@@ -33,7 +33,7 @@ function renderProducts() {
         <h3 class="card-title">${p.name}</h3>
         <p class="card-desc">${p.description}</p>
         <div class="card-footer">
-          <span class="price">$${Number(p.price).toFixed(2)}</span>
+          <span class="price">₱${Number(p.price).toFixed(2)}</span>
           <button class="btn btn-primary" onclick="addToCart('${p.id}')">+ Add to Box</button>
         </div>
       </div>
@@ -84,8 +84,8 @@ function updateCartUI() {
   const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
   if (countEl) countEl.textContent = totalItems;
-  if (totalEl) totalEl.textContent = `$${totalPrice.toFixed(2)}`;
-  if (checkoutAmountEl) checkoutAmountEl.textContent = `$${totalPrice.toFixed(2)}`;
+  if (totalEl) totalEl.textContent = `₱${totalPrice.toFixed(2)}`;
+  if (checkoutAmountEl) checkoutAmountEl.textContent = `₱${totalPrice.toFixed(2)}`;
 
   if (itemsEl) {
     itemsEl.innerHTML = cart.length === 0
@@ -94,7 +94,7 @@ function updateCartUI() {
         <div class="cart-item">
           <div>
             <strong>${item.name}</strong>
-            <div style="font-size:0.85rem; color:#6b4c9a;">$${item.price.toFixed(2)} x ${item.qty}</div>
+            <div style="font-size:0.85rem; color:#6b4c9a;">₱${Number(item.price).toFixed(2)} x ${item.qty}</div>
           </div>
           <div style="display:flex; gap:0.4rem; align-items:center;">
             <button class="btn-secondary" style="padding:0.2rem 0.6rem; border-radius:8px;" onclick="updateQty('${item.id}', -1)">-</button>
@@ -133,7 +133,6 @@ async function processCheckout(event) {
   const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
   try {
-    // 1. Validate GCash Reference via Vercel Serverless Function
     const payRes = await fetch(CONFIG.VERCEL_CHECKOUT_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -146,7 +145,6 @@ async function processCheckout(event) {
       return;
     }
 
-    // 2. Save confirmed GCash order to Google Drive JSON via Google Apps Script
     let orderId = 'UBE-' + Math.floor(100000 + Math.random() * 900000);
     if (!CONFIG.GAS_WEB_APP_URL.includes('YOUR_SCRIPT_ID')) {
       const gasRes = await fetch(CONFIG.GAS_WEB_APP_URL, {
@@ -185,7 +183,7 @@ async function trackOrder(event) {
     const res = await fetch(`${CONFIG.GAS_WEB_APP_URL}?action=trackOrder&orderId=${encodeURIComponent(orderId)}`);
     const data = await res.json();
     if (data.status === 'success') {
-      resultBox.innerHTML = `<strong>Status:</strong> ${data.order.orderStatus} | <strong>Total:</strong> $${Number(data.order.total).toFixed(2)} | <strong>Customer:</strong> ${data.order.customer.name}`;
+      resultBox.innerHTML = `<strong>Status:</strong> ${data.order.orderStatus} | <strong>Total:</strong> ₱${Number(data.order.total).toFixed(2)} | <strong>Customer:</strong> ${data.order.customer.name}`;
     } else {
       resultBox.textContent = 'Order ID not found. Please double-check your UBE-XXXXXX code.';
     }
