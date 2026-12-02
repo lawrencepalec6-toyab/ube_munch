@@ -78,12 +78,14 @@ function updateCartUI() {
   const countEl = document.getElementById('cart-count');
   const itemsEl = document.getElementById('cart-items');
   const totalEl = document.getElementById('cart-total');
+  const checkoutAmountEl = document.getElementById('checkout-amount-display');
 
   const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
   const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
   if (countEl) countEl.textContent = totalItems;
   if (totalEl) totalEl.textContent = `$${totalPrice.toFixed(2)}`;
+  if (checkoutAmountEl) checkoutAmountEl.textContent = `$${totalPrice.toFixed(2)}`;
 
   if (itemsEl) {
     itemsEl.innerHTML = cart.length === 0
@@ -120,30 +122,31 @@ async function processCheckout(event) {
 
   const btn = document.getElementById('checkout-submit-btn');
   btn.disabled = true;
-  btn.textContent = 'Processing Secure Payment...';
+  btn.textContent = 'Verifying GCash Payment...';
 
   const customer = {
     name: document.getElementById('cust-name').value,
     email: document.getElementById('cust-email').value,
     address: document.getElementById('cust-address').value
   };
+  const gcashReference = document.getElementById('gcash-ref').value.trim();
   const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
   try {
-    // 1. Verify payment securely via Vercel Serverless Function
+    // 1. Validate GCash Reference via Vercel Serverless Function
     const payRes = await fetch(CONFIG.VERCEL_CHECKOUT_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: cart, customer, total })
+      body: JSON.stringify({ items: cart, customer, total, gcashReference })
     });
     const payData = await payRes.json();
 
-    if (payData.checkoutUrl) {
-      window.location.href = payData.checkoutUrl;
+    if (!payRes.ok || !payData.verified) {
+      alert(payData.error || 'Invalid GCash Reference Number.');
       return;
     }
 
-    // 2. Save confirmed order to Google Drive JSON via Google Apps Script
+    // 2. Save confirmed GCash order to Google Drive JSON via Google Apps Script
     let orderId = 'UBE-' + Math.floor(100000 + Math.random() * 900000);
     if (!CONFIG.GAS_WEB_APP_URL.includes('YOUR_SCRIPT_ID')) {
       const gasRes = await fetch(CONFIG.GAS_WEB_APP_URL, {
@@ -162,13 +165,13 @@ async function processCheckout(event) {
 
     cart = [];
     saveCart();
-    toggleCart(false);
-    alert(`💜 Payment Verified (${payData.reference})!\nYour Ube Munch Order ID is: ${orderId}\nSave this ID to track your order anytime!`);
+    event.target.reset();
+    alert(`💜 GCash Payment Logged (${payData.reference})!\nYour Ube Munch Order ID is: ${orderId}\nSave this ID to track your order anytime!`);
   } catch (err) {
     alert('Checkout encountered an error. Please try again.');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Pay & Place Order';
+    btn.textContent = 'Confirm GCash Payment & Order';
   }
 }
 
